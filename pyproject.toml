@@ -1,0 +1,51 @@
+[project]
+name = "organization"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.16.5",
+    "dotenv>=0.9.9",
+    "fastapi>=0.116.2",
+    "psycopg2-binary>=2.9.10",
+    "pydantic-settings>=2.10.1",
+    "sqlalchemy>=2.0.43",
+    "uvicorn>=0.36.0",
+    "asyncpg==0.30.0",
+    "geoalchemy2>=0.18.0",
+    "shapely>=2.1.1",
+]
+
+
+[tool.black]
+skip-string-normalization = true
+line-length = 86
+target-version = ["py312"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  \.git
+  | \.venv
+  | \.alembic
+)/
+'''
+
+[tool.isort]
+multi_line_output = 3
+lines_after_imports = 2
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+line_length = 86
+skip = [
+  "alembic",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.9.0",
+    "isort>=6.0.1",
+]
+
+

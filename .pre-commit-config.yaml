@@ -1,0 +1,56 @@
+repos:
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v4.9.0
+    hooks:
+      - id: commitizen
+        stages: [commit-msg]
+
+  - repo: https://github.com/PyCQA/autoflake
+    rev: v2.3.1
+    hooks:
+      - id: autoflake
+        args:
+          [
+            --in-place,
+            --remove-all-unused-imports,
+            --remove-unused-variables,
+          ]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+        types: [python]
+      - id: trailing-whitespace
+        types: [python]
+      - id: check-case-conflict
+      - id: check-docstring-first
+        types: [python]
+      - id: check-added-large-files
+        args: ["--maxkb", "5000"]
+      - id: fix-byte-order-marker
+      - id: detect-private-key
+      - id: check-ast
+        types: [python]
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+
+  - repo: local
+    hooks:
+      - id: black
+        name: black
+        stages: [pre-commit]
+        entry: uv run black
+        language: system
+        types: [python]
+        exclude: ^migrations/
+        args: ["--config", "pyproject.toml"]
+
+      - id: isort
+        name: isort
+        stages: [pre-commit]
+        entry: uv run isort
+        language: system
+        types: [python]
+        args: ["--settings-path", "pyproject.toml"]
